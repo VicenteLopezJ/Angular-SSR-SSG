@@ -1,0 +1,14 @@
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Nuestros Productos</h2>
+    <div class="product-grid">
+      <div class="card product-card" *ngFor="let producto of productos">
+        <img [src]="producto.image" [alt]="producto.name" class="product-image">
+        <div class="product-info">
+          <h3>{{ producto.name }}</h3>
+          <p>{{ producto.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

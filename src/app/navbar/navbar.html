@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <div class="container">
+    <a routerLink="/" class="logo">MiNegocio</a>
+
+    <!-- Botón hamburguesa (solo en móvil) -->
+    <div class="hamburger" (click)="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Menú de navegación -->
+    <ul [class.active]="menuOpen">
+      <li><a routerLink="/" (click)="closeMenu()">Inicio</a></li>
+      <li><a routerLink="/nosotros" (click)="closeMenu()">Nosotros</a></li>
+      <li><a routerLink="/productos" (click)="closeMenu()">Productos</a></li>
+    </ul>
+  </div>
+</nav>

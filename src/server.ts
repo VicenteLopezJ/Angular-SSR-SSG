@@ -7,25 +7,22 @@ import {
 import express from 'express';
 import { join } from 'node:path';
 
-const browserDistFolder = join(import.meta.dirname, '../browser');
-
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
+// 📂 Carpeta de distribución del navegador (dist/mi-negocio/browser)
+const browserDistFolder = join(import.meta.dirname, '../browser');
+
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
+ * Opcional: Aquí puedes definir endpoints API si lo necesitas.
+ * Ejemplo:
+ * app.get('/api/hello', (req, res) => {
+ *   res.json({ message: 'Hola desde Express con Angular SSR 🚀' });
  * });
- * ```
  */
 
 /**
- * Serve static files from /browser
+ * Servir archivos estáticos desde /browser
  */
 app.use(
   express.static(browserDistFolder, {
@@ -36,7 +33,7 @@ app.use(
 );
 
 /**
- * Handle all other requests by rendering the Angular application.
+ * Manejar todas las demás rutas con Angular SSR
  */
 app.use((req, res, next) => {
   angularApp
@@ -48,21 +45,16 @@ app.use((req, res, next) => {
 });
 
 /**
- * Start the server if this module is the main entry point.
- * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
+ * Iniciar el servidor en modo standalone
  */
 if (isMainModule(import.meta.url)) {
   const port = process.env['PORT'] || 4000;
-  app.listen(port, (error) => {
-    if (error) {
-      throw error;
-    }
-
-    console.log(`Node Express server listening on http://localhost:${port}`);
+  app.listen(port, () => {
+    console.log(`✅ Server is running on http://localhost:${port}`);
   });
 }
 
 /**
- * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
+ * Exportar el request handler para Angular CLI o Firebase Functions
  */
 export const reqHandler = createNodeRequestHandler(app);
